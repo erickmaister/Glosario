@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>{{ term.termino }}</h2>
+    <p><strong>{{ _('Categoría') }}:</strong> {{ term.categoria }}</p>
+    <p><strong>{{ _('Definición (ES)') }}:</strong> {{ term.term_es }}</p>
+    <p><strong>{{ _('Definición (EN)') }}:</strong> {{ term.term_en }}</p>
+    <p><strong>{{ _('Definición (FR)') }}:</strong> {{ term.term_fr }}</p>
+    <p><strong>{{ _('Definición (BR)') }}:</strong> {{ term.term_br }}</p>
+    <p><strong>{{ _('Ejemplo 1') }}:</strong> {{ term.ejemplo1 }}</p>
+    <p><strong>{{ _('Ejemplo 2') }}:</strong> {{ term.ejemplo2 }}</p>
+    <p><strong>{{ _('Fuente') }}:</strong> {{ term.fuente }}</p>
+    <p><strong>{{ _('Observación') }}:</strong> {{ term.observacion or _('Ninguna') }}</p>
+    <a href="{{ url_for('index', lang=lang) }}" class="btn btn-secondary">{{ _('Volver') }}</a>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+    <!-- Alfabeto -->
+    <div class="text-center my-3">
+        {% for letra in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' %}
+            <a href="{{ url_for('index', letra=letra, lang=lang) }}" class="btn btn-outline-secondary m-1">{{ letra }}</a>
+        {% endfor %}
+    </div>
+    <!-- Filtro por categoría -->
+    <form method="GET" class="form-inline justify-content-center my-3">
+        <select name="categoria" class="form-control mr-2">
+            <option value="">{{ _('Todas las categorías') }}</option>
+            {% for choice in form.categoria.choices %}
+                <option value="{{ choice[0] }}" {% if choice[0] == request.args.get('categoria') %}selected{% endif %}>{{ choice[1] }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">{{ _('Filtrar por Categoría') }}</button>
+    </form>
+    <!-- Buscador -->
+    <form method="GET" class="form-inline justify-content-center my-3">
+        <input type="text" name="q" class="form-control mr-2" placeholder="{{ _('Buscar término...') }}">
+        <button type="submit" class="btn btn-primary">{{ _('Buscar') }}</button>
+    </form>
+    <!-- Lista de términos -->
+    <div class="list-group">
+        {% for term in terms %}
+            <a href="{{ url_for('term_detail', id=term.id, lang=lang) }}" class="list-group-item list-group-item-action">
+                {{ term.termino }} <span class="badge badge-pill badge-info float-right">{{ term.categoria }}</span>
+            </a>
+        {% endfor %}
+    </div>
+    <!-- Form para agregar términos -->
+    <h3 class="mt-5">{{ _('Agregar Nuevo Término') }}</h3>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">{{ form.codigo.label }} {{ form.codigo(class="form-control") }}</div>
+        <div class="form-group">{{ form.termino.label }} {{ form.termino(class="form-control") }}</div>
+        <div class="form-group">{{ form.categoria.label }} {{ form.categoria(class="form-control") }}</div>
+        <div class="form-group">{{ form.term_es.label }} {{ form.term_es(class="form-control") }}</div>
+        <div class="form-group">{{ form.term_en.label }} {{ form.term_en(class="form-control") }}</div>
+        <div class="form-group">{{ form.term_fr.label }} {{ form.term_fr(class="form-control") }}</div>
+        <div class="form-group">{{ form.term_br.label }} {{ form.term_br(class="form-control") }}</div>
+        <div class="form-group">{{ form.ejemplo1_es.label }} {{ form.ejemplo1_es(class="form-control") }}</div>
+        <div class="form-group">{{ form.ejemplo1_en.label }} {{ form.ejemplo1_en(class="form-control") }}</div>
+        <div class="form-group">{{ form.ejemplo1_fr.label }} {{ form.ejemplo1_fr(class="form-control") }}</div>
+        <div class="form-group">{{ form.ejemplo1_br.label }} {{ form.ejemplo1_br(class="form-control") }}</div>
+        <div class="form-group">{{ form.ejemplo2_es.label }} {{ form.ejemplo2_es(class="form-control") }}</div>
+        <div class="form-group">{{ form.ejemplo2_en.label }} {{ form.ejemplo2_en(class="form-control") }}</div>
+        <div class="form-group">{{ form.ejemplo2_fr.label }} {{ form.ejemplo2_fr(class="form-control") }}</div>
+        <div class="form-group">{{ form.ejemplo2_br.label }} {{ form.ejemplo2_br(class="form-control") }}</div>
+        <div class="form-group">{{ form.fuente.label }} {{ form.fuente(class="form-control") }}</div>
+        <div class="form-group">{{ form.observacion.label }} {{ form.observacion(class="form-control") }}</div>
+        {{ form.submit(class="btn btn-success") }}
+    </form>
+{% endblock %}
